@@ -14,7 +14,6 @@ import numpy as np
 
 from src.aerodynamics.geometry import (
     compute_signed_wall_distance,
-    naca0012_half_thickness,
     naca0012_surface_nodes,
 )
 
