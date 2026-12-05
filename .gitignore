@@ -18,8 +18,8 @@ build/
 *.pdf
 
 # Raw CFD Data, Meshes & Heavy Checkpoints (keep repo lightweight for GitHub)
-data/
-openfoam_cases/
+/data/
+/openfoam_cases/
 *.npz
 *.npy
 *.vtu
@@ -42,7 +42,7 @@ openfoam_cases/
 results/deploy_bench/dense_fno.onnx
 
 # TensorBoard & OS Junk
-runs/
+/runs/
 .DS_Store
 Thumbs.db
 .ipynb_checkpoints/
