@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import inspect
 import os
 import time
 import tracemalloc
@@ -44,16 +45,17 @@ def export_to_onnx(
     wrapper = ONNXExportWrapper(model_cpu).eval()
     dummy = torch.randn(*input_shape, dtype=torch.float32)
 
+    export_kwargs: Dict[str, Any] = {
+        "opset_version": opset_version,
+        "input_names": ["input"],
+        "output_names": ["output"],
+        "do_constant_folding": True,
+    }
+    if "dynamo" in inspect.signature(torch.onnx.export).parameters:
+        export_kwargs["dynamo"] = False
+
     with torch.no_grad():
-        torch.onnx.export(
-            wrapper,
-            dummy,
-            output_path,
-            opset_version=opset_version,
-            input_names=["input"],
-            output_names=["output"],
-            do_constant_folding=True,
-        )
+        torch.onnx.export(wrapper, dummy, output_path, **export_kwargs)
     return output_path
 
 
