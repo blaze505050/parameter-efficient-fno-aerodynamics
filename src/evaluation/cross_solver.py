@@ -53,7 +53,9 @@ def compute_cross_solver_discrepancy(
 ) -> Dict[str, float]:
     """Quantify surrogate error on SU2 truth vs. OpenFOAM-to-SU2 solver discrepancy."""
     def _rel_l2(a: np.ndarray, b: np.ndarray) -> float:
-        return float(np.linalg.norm(a - b) / max(np.linalg.norm(b), 1e-8) * 100.0)
+        num = float(np.linalg.norm(a - b))
+        den = max(float(np.linalg.norm(b)), 1e-8)
+        return float((num / den) * 100.0)
 
     res = {"surrogate_vs_su2_rel_l2_pct": _rel_l2(pred_cp, su2_cp)}
     if openfoam_cp is not None:
