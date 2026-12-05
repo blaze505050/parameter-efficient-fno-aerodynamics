@@ -56,7 +56,7 @@ def evaluate_physics_consistency(
     """Compute SAROD 2026 Table 4 physics checks across a batch of predictions."""
     if cp_pred.dim() == 3:
         cp_pred = cp_pred.unsqueeze(1)
-    b, _, ny, nx = cp_pred.shape
+    _b, _, ny, nx = cp_pred.shape
     dx = (x_bounds[1] - x_bounds[0]) / float(nx - 1)
     dy = (y_bounds[1] - y_bounds[0]) / float(ny - 1)
 

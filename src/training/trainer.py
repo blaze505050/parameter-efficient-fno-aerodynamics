@@ -9,7 +9,6 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
-import torch.nn as nn
 from scipy.stats import wilcoxon
 from torch.utils.data import DataLoader
 

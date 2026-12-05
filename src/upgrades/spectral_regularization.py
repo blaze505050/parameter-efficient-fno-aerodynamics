@@ -48,7 +48,7 @@ class SobolevSpectralLoss(nn.Module):
         if self.lambda_spectral_hf > 0.0:
             with torch.amp.autocast(device_type=pred.device.type, enabled=False):
                 diff_ft = torch.fft.rfft2((pred - target).float(), norm="ortho")
-                h, w_half = diff_ft.shape[-2], diff_ft.shape[-1]
+                h = diff_ft.shape[-2]
                 ky = torch.fft.fftfreq(h, device=pred.device, dtype=torch.float32)[:, None]
                 kx = torch.fft.rfftfreq(pred.shape[-1], device=pred.device, dtype=torch.float32)[None, :]
                 k2 = (ky ** 2 + kx ** 2) ** self.spectral_order

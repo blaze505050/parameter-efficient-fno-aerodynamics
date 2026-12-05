@@ -208,7 +208,7 @@ def test_tier1_baselines_sobolev_and_stats() -> None:
     assert abs(info_56k["actual_params"] - 56_513) < 5000
 
     x = torch.randn(1, 5, 128, 128)
-    for model in (shrunk_10k.eval(), PureTuckerFNO().eval(), PureLocalConvFNO().eval()):
+    for model in (shrunk_10k.eval(), shrunk_56k.eval(), PureTuckerFNO().eval(), PureLocalConvFNO().eval()):
         with torch.no_grad():
             y = model(x)
         assert y.shape == (1, 1, 128, 128)

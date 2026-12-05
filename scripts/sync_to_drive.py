@@ -7,7 +7,6 @@ without modifying any existing folders or datasets.
 from __future__ import annotations
 
 import argparse
-import os
 import subprocess
 from pathlib import Path
 
