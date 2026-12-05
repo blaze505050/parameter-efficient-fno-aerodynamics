@@ -1,0 +1,53 @@
+# SAROD 2026 v2 Configuration (All Future Work Upgrades Enabled)
+experiment_name: "sarod_2026_v2_upgrades"
+
+data:
+  data_root: "./data/sarod_150"
+  format: "auto"
+  split_mode: "sarod_105_45"
+  grid_size: [128, 128]
+  x_bounds: [-0.5, 1.5]
+  y_bounds: [-0.6, 0.6]
+  in_channels: 5
+  target_fields: ["cp", "u", "v"]
+  batch_size: 8
+  num_workers: 0
+  cache_in_memory: false
+
+model:
+  variant: "hybrid_tucker" # dense | hybrid_tucker | spark
+  width: 24
+  depth: 4
+  modes1: 24
+  modes2: 12
+  padding: 8
+  proj_hidden: 128
+  tucker_ranks: [8, 8, 8, 6]
+  spark_rank: 4
+  spark_poly_degree: 3
+
+upgrades:
+  surface_head:
+    enabled: true
+    n_surface_points: 512
+    hidden_dim: 64
+    cgrid_mode: false
+  streamfunction_head:
+    enabled: true
+    hidden_dim: 32
+  physics_loss:
+    enabled: true
+    lambda_rel_l2: 1.0
+    lambda_continuity: 0.1
+    lambda_bernoulli: 0.05
+    lambda_kutta: 0.05
+    lambda_surface: 0.5
+
+train:
+  epochs: 1000
+  lr_max: 0.002
+  weight_decay: 0.0001
+  scheduler: "one_cycle"
+  seeds: [42, 123, 456]
+  device: "cuda"
+  output_dir: "./results/v2_upgrades"

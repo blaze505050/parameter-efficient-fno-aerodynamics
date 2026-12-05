@@ -1,0 +1,53 @@
+# Authoritative SAROD 2026 Baseline Configuration
+experiment_name: "sarod_2026_baseline"
+
+data:
+  data_root: "./data/sarod_150"
+  format: "auto" # auto | sarod_npz | drive_combined | synthetic
+  split_mode: "sarod_105_45" # sarod_105_45 | extrapolation | random
+  grid_size: [128, 128]
+  x_bounds: [-0.5, 1.5]
+  y_bounds: [-0.6, 0.6]
+  in_channels: 5 # (x, y, signed_wall_distance, alpha, Re)
+  target_fields: ["cp"] # ["cp"] or ["cp", "u", "v"]
+  batch_size: 8
+  num_workers: 0
+  cache_in_memory: false
+
+model:
+  variant: "hybrid_tucker" # dense | hybrid_tucker | spark
+  width: 24
+  depth: 4
+  modes1: 24 # kx in {-12, ..., 11}
+  modes2: 12 # ky in {0, ..., 11}
+  padding: 8
+  proj_hidden: 128
+  tucker_ranks: [8, 8, 8, 6]
+  spark_rank: 4
+  spark_poly_degree: 3
+
+upgrades:
+  surface_head:
+    enabled: false
+    n_surface_points: 512
+    hidden_dim: 64
+    cgrid_mode: false
+  streamfunction_head:
+    enabled: false
+    hidden_dim: 32
+  physics_loss:
+    enabled: false
+    lambda_rel_l2: 1.0
+    lambda_continuity: 0.0
+    lambda_bernoulli: 0.0
+    lambda_kutta: 0.0
+    lambda_surface: 0.0
+
+train:
+  epochs: 1000
+  lr_max: 0.002
+  weight_decay: 0.0001
+  scheduler: "one_cycle"
+  seeds: [42, 123, 456]
+  device: "cuda"
+  output_dir: "./results/baseline"

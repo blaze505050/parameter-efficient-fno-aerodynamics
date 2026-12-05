@@ -1,0 +1,17 @@
+# Pinned dependency lockfile for reproducible Colab / Linux / CI runs
+torch==2.3.1
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.2
+pyyaml==6.0.2
+matplotlib==3.9.2
+onnx==1.16.1
+onnxruntime==1.19.2
+pytest==8.3.3
+gradio==4.44.0
+plotly==5.24.1
+imageio==2.35.1
+pyvista==0.44.1
+fluidfoam==0.2.6
+airfrans==0.2.2
+mcp==1.1.0

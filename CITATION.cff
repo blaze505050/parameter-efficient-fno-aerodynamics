@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or the SAROD 2026 benchmarks, please cite the SAROD 2026 paper and this repository."
+title: "Parameter-Efficient Fourier Neural Operators for Aerodynamic Flow Field Prediction (SAROD 2026 & v2)"
+version: "2.1.0"
+date-released: "2026-12-05"
+authors:
+  - family-names: "Suvvari"
+    given-names: "Gnana Aditya"
+    affiliation: "Department of Mechanical Engineering, NITK Surathkal"
+  - family-names: "Neelan"
+    given-names: "Arun Govind"
+    affiliation: "SimuNetics, Kanniyakumari"
+  - family-names: "Seshadri"
+    given-names: "Pradeep Kumar"
+    affiliation: "Department of Aerospace Engineering, IIT Madras"
+keywords:
+  - Fourier Neural Operator
+  - Aerodynamics
+  - Tensor Decomposition
+  - Physics-Informed Neural Networks
+  - Surrogate Modeling
+license: "MIT"
+preferred-citation:
+  type: conference-paper
+  title: "Parameter-Efficient Fourier Neural Operators for Aerodynamic Flow Field Prediction"
+  authors:
+    - family-names: "Suvvari"
+      given-names: "Gnana Aditya"
+    - family-names: "Neelan"
+      given-names: "Arun Govind"
+    - family-names: "Seshadri"
+      given-names: "Pradeep Kumar"
+  collection-title: "Symposium on Applied Aerodynamics and Design of Aerospace Vehicles (SAROD 2026)"
+  year: 2026
+  location: "Bengaluru, India"

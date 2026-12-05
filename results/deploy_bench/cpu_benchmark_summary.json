@@ -1,0 +1,41 @@
+[
+  {
+    "model": "dense_fno",
+    "params": 1332977,
+    "param_kb": 5206.94,
+    "onnx_kb": 5277.36,
+    "fp32_eager_ms": 123.0,
+    "torch_compile_ms": null,
+    "torch_compile_status": "fallback (RuntimeError)",
+    "int8_dynamic_ms": 129.73,
+    "onnxruntime_cpu_ms": 51.29,
+    "onnx_max_abs_err": 7.450580596923828e-08,
+    "peak_traced_ram_mb": 0.005
+  },
+  {
+    "model": "hybrid_tucker_fno",
+    "params": 56513,
+    "param_kb": 220.75,
+    "onnx_kb": 318.9,
+    "fp32_eager_ms": 109.64,
+    "torch_compile_ms": null,
+    "torch_compile_status": "fallback (RuntimeError)",
+    "int8_dynamic_ms": 109.66,
+    "onnxruntime_cpu_ms": 95.75,
+    "onnx_max_abs_err": 7.82310962677002e-08,
+    "peak_traced_ram_mb": 0.005
+  },
+  {
+    "model": "spark_fno",
+    "params": 9969,
+    "param_kb": 41.19,
+    "onnx_kb": 137.28,
+    "fp32_eager_ms": 108.82,
+    "torch_compile_ms": null,
+    "torch_compile_status": "fallback (RuntimeError)",
+    "int8_dynamic_ms": 94.75,
+    "onnxruntime_cpu_ms": 49.78,
+    "onnx_max_abs_err": 8.195638656616211e-08,
+    "peak_traced_ram_mb": 0.005
+  }
+]

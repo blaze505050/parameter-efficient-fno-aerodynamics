@@ -1,0 +1,49 @@
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Pre-Publication Manuscripts & Slides
+*.pdf
+
+# Raw CFD Data, Meshes & Heavy Checkpoints (keep repo lightweight for GitHub)
+data/
+openfoam_cases/
+*.npz
+*.npy
+*.vtu
+*.vtk
+*.su2
+*.dat
+*.foam
+*.pt
+*.pth
+*.ckpt
+*.tmp
+*.log
+
+# Keep only lightweight (<500 kB) ONNX demo weights & publication figures
+!results/deploy_bench/hybrid_tucker_fno.onnx
+!results/deploy_bench/spark_fno.onnx
+!results/figures/*.png
+!results/figures/*.gif
+!hf_space_bundle/*.onnx
+results/deploy_bench/dense_fno.onnx
+
+# TensorBoard & OS Junk
+runs/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+notebooks/archive/
